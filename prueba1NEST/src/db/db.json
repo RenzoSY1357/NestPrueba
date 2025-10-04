@@ -1,0 +1,36 @@
+{
+  "users": [
+    {
+      "id": 1,
+      "name": "Ana",
+      "email": "ana@example.com"
+    },
+    {
+      "id": 2,
+      "name": "Luis",
+      "email": "Luis@example.com"
+    },
+    {
+      "id": 3,
+      "name": "Claudia",
+      "email": "claudia@gmail.com"
+    },
+    {
+      "id": 3,
+      "name": "Claudia",
+      "email": "claudia@gmail.com"
+    }
+  ],
+  "products": [
+    {
+      "id": 1,
+      "title": "camiseta",
+      "price": 20
+    },
+    {
+      "id": 2,
+      "name": "Pantalon",
+      "email": 35
+    }
+  ]
+}
