@@ -1,7 +1,8 @@
-import { Controller,  Get,  Post,  Body, BadRequestException,} from '@nestjs/common';
+import { Controller,  Get,  Post,  Body, BadRequestException, Param, ParseUUIDPipe,} from '@nestjs/common';
 import { UsuariosService } from './usuarios.service';
-// import type { IUsers } from './interfaces/IUsuario';
+// import type { IUser } from './interfaces/IUsuario';
 import { CreateUsuarioDto } from './dto/create-usuario.dto';
+import { IUser } from './interfaces/IUsuario';
 
 
 @Controller('usuarios')
@@ -18,11 +19,18 @@ export class UsuariosController {
     return this.usuariosService.findAll();
   }
 
+  //Se le pasa el $id por Get y se devuelve ese producto (objeto)
+  // ---> select * from productos w here $id = productos.id
+  @Get(':id')
+  findOne(@Param ('id', new ParseUUIDPipe({version: '4'})) id: string){ //ParseUUIDPipe: verifica que ese id es un UUID
+    console.log(id);
+    return this.usuariosService.findOne(id);
+  }
+
   //Metodos ENDPOINT -> ya que, tiene un DECORADOR, get, post, put, delete...
   @Post('new')
   add(@Body() usuarioDTO: CreateUsuarioDto){
-
-    console.log('Usuario recibido', usuarioDTO);
+    return this.usuariosService.new(usuarioDTO)
 
   }
 
@@ -35,7 +43,7 @@ export class UsuariosController {
 
 
   /*
-  add(@Body() usuario: IUsers) { //--El decorador @Body lo hace automaticamente, lo de abajo
+  add(@Body() usuario: IUser) { //--El decorador @Body lo hace automaticamente, lo de abajo
     // el @Body, lo que va a hacer es extraer los datos de las peticiones POST, y los almacena en la variable usuario
     //--> En express por ejemplo, no existe el decorador body, tienes que extraer manualmente los datos del body de mi (REQUEST)
     // y luego tienes que validar los datos --> ejemplo: que el email este oK
@@ -73,11 +81,6 @@ export class UsuariosController {
   }
 
   */
-
-
-
-
-
 
   // @Post()
   // create(@Body() createUsuarioDto: CreateUsuarioDto) {

@@ -1,36 +1,31 @@
 {
   "users": [
     {
-      "id": 1,
-      "name": "Ana",
-      "email": "ana@example.com"
-    },
-    {
-      "id": 2,
-      "name": "Luis",
-      "email": "Luis@example.com"
-    },
-    {
-      "id": 3,
-      "name": "Claudia",
-      "email": "claudia@gmail.com"
-    },
-    {
-      "id": 3,
-      "name": "Claudia",
-      "email": "claudia@gmail.com"
-    }
-  ],
-  "products": [
-    {
-      "id": 1,
-      "title": "camiseta",
-      "price": 20
-    },
-    {
-      "id": 2,
-      "name": "Pantalon",
-      "email": 35
+      "id": "6fa459ea-ee8a-4ca4-9b1b-3f5b5f3bc8c4",
+      "edad": 56,
+      "name": "Renzo",
+      "email": "renzo@example.com",
+      "rol": "administrador",
+      "direcciones": [
+        {
+          "calle": "Alameda",
+          "numero": 20,
+          "ciudad": "Almeria",
+          "pais": "España"
+        },
+        {
+          "calle": "Lugia",
+          "numero": 8,
+          "ciudad": "Vera",
+          "pais": "Unova"
+        },
+        {
+          "calle": "NombreCalle",
+          "numero": 70,
+          "ciudad": "NombreCiudad",
+          "pais": "Elpais"
+        }
+      ]
     }
   ]
 }

@@ -1,36 +1,48 @@
 import { Injectable } from '@nestjs/common';
-import { CreateUsuarioDto } from './dto/create-usuario.dto';
 import { UpdateUsuarioDto } from './dto/update-usuario.dto';
 import { Low } from 'lowdb';
 import { JSONFile } from 'lowdb/node';
+import { IRespUser, IUser } from './interfaces/IUsuario';
 
+
+type Data = { users: IUser[] }
 @Injectable()
 export class UsuariosService {
 
-  private db: Low<any>;
-
+  private db: Low<Data>;
   constructor(){
-    const adaptador = new JSONFile('src/db/db.json');
-    this.db = new Low(adaptador, {usuarios: []});
-    
+    const adaptador = new JSONFile<Data>('src/db/db.json');
+    this.db = new Low<Data>(adaptador, { users: []});
   }
 
-  async findAll(){
-    await this.db.read(); //se bloquea
+  async findOne(id: string): Promise<IUser>{
+    const data = await this.db.read(); //se bloquea
+    const usuario = this.db.data.users.find(usuario => usuario.id == parseInt(id));
+    if (!usuario) {
+      throw new Error(`Usuario con id ${id} no encontrado`);
+    }
+    return usuario;
+  }
+
+  async findAll():Promise<IUser[]>{
+    const data = await this.db.read(); //se bloquea
     return this.db.data.users;
   }
 
-  async new(usuario: any){
+  async new(usuario: IUser):Promise<IRespUser>{
+    console.log(usuario);
     await this.db.read(); //se bloquea
 
     // const usuario = { id: 3, name: "Claudia", email: "claudia@gmail.com"};
     this.db.data.users.push(usuario);
-    this.db.write();
+    await this.db.write();
     console.log(this.db.data.users);
 
     return {
+      status: true,
+      code: 200,
       msg: 'Usuario creado',
-      data: this.db.data.users
+      data: usuario
     }
   }
 

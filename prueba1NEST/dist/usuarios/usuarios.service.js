@@ -17,20 +17,31 @@ let UsuariosService = class UsuariosService {
     db;
     constructor() {
         const adaptador = new node_1.JSONFile('src/db/db.json');
-        this.db = new lowdb_1.Low(adaptador, { usuarios: [] });
+        this.db = new lowdb_1.Low(adaptador, { users: [] });
+    }
+    async findOne(id) {
+        const data = await this.db.read();
+        const usuario = this.db.data.users.find(usuario => usuario.id == parseInt(id));
+        if (!usuario) {
+            throw new Error(`Usuario con id ${id} no encontrado`);
+        }
+        return usuario;
     }
     async findAll() {
-        await this.db.read();
+        const data = await this.db.read();
         return this.db.data.users;
     }
     async new(usuario) {
+        console.log(usuario);
         await this.db.read();
         this.db.data.users.push(usuario);
-        this.db.write();
+        await this.db.write();
         console.log(this.db.data.users);
         return {
+            status: true,
+            code: 200,
             msg: 'Usuario creado',
-            data: this.db.data.users
+            data: usuario
         };
     }
 };

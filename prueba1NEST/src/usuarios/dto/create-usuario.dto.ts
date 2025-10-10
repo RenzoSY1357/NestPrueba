@@ -12,7 +12,7 @@ export class CreateUsuarioDto {
 
     @IsInt({message: 'La edad es un entero'})/* funcion externa que valida que es un numero */
     @Min(18, {message: 'La edad minima es 18 años'})
-    @Max(50, {message: 'La edad minima es 58 años'})
+    @Max(58, {message: 'La edad maxima es 58 años'})
     edad: number;
 
     @IsOptional()
@@ -24,11 +24,13 @@ export class CreateUsuarioDto {
     @IsString()
     email: string;
 
+    @IsOptional()
     @IsArray()
     @ArrayMinSize(2, {message: "Debe tener al menos 2 telefonos"})
     @ArrayMaxSize(3, {message: "Puede tener como maximo 3 telefonos"})
     telefonos: string[];
 
+    @IsOptional()
     @IsString()
     @Matches(/^\d{8}[A-Z]$/, {message: "El nif, no es correcto"})
     nif: string;
@@ -37,6 +39,7 @@ export class CreateUsuarioDto {
     @IsIn(roles, {message: `El rol debe ser uno de los siguientes: ${roles}`})
     rol: string;
 
+    @IsOptional()
     @IsBoolean()
     esdelMadrid: boolean; //true o false
 

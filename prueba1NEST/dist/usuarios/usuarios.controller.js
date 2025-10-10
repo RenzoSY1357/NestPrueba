@@ -15,6 +15,7 @@ Object.defineProperty(exports, "__esModule", { value: true });
 exports.UsuariosController = void 0;
 const common_1 = require("@nestjs/common");
 const usuarios_service_1 = require("./usuarios.service");
+const create_usuario_dto_1 = require("./dto/create-usuario.dto");
 let UsuariosController = class UsuariosController {
     usuariosService;
     constructor(usuariosService) {
@@ -26,9 +27,12 @@ let UsuariosController = class UsuariosController {
     getAll() {
         return this.usuariosService.findAll();
     }
-    add(usuario) {
-        console.log(usuario);
-        return this.usuariosService.new(usuario);
+    findOne(id) {
+        console.log(id);
+        return this.usuariosService.findOne(id);
+    }
+    add(usuarioDTO) {
+        return this.usuariosService.new(usuarioDTO);
     }
     delete() {
         return 'borrado de usuarios';
@@ -48,10 +52,17 @@ __decorate([
     __metadata("design:returntype", void 0)
 ], UsuariosController.prototype, "getAll", null);
 __decorate([
+    (0, common_1.Get)(':id'),
+    __param(0, (0, common_1.Param)('id', new common_1.ParseUUIDPipe({ version: '4' }))),
+    __metadata("design:type", Function),
+    __metadata("design:paramtypes", [String]),
+    __metadata("design:returntype", void 0)
+], UsuariosController.prototype, "findOne", null);
+__decorate([
     (0, common_1.Post)('new'),
     __param(0, (0, common_1.Body)()),
     __metadata("design:type", Function),
-    __metadata("design:paramtypes", [Object]),
+    __metadata("design:paramtypes", [create_usuario_dto_1.CreateUsuarioDto]),
     __metadata("design:returntype", void 0)
 ], UsuariosController.prototype, "add", null);
 exports.UsuariosController = UsuariosController = __decorate([
